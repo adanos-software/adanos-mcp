@@ -11,17 +11,18 @@ With the plugin your agent can answer questions like these:
 - Why is TSLA discussed right now?
 - How does the buzz of AAPL, MSFT and GOOGL compare on X?
 - How does the stock market feel today?
+- Add AMD to my watchlist.
 
 The plugin adds two parts:
 
-- The Adanos MCP server at `https://adanos.com/mcp`. Its tools only read data.
+- The Adanos MCP server at `https://adanos.com/mcp`. Its tools read market data. With a signed-in account they also read and change your Adanos watchlist.
 - The `adanos` skill. It tells the agent which tool answers which question, what each call costs and which period each tool uses by default.
 
 ## Before you start
 
 You need an Adanos account. A free account works. Your agent signs you in through a browser window. The plugin holds no API key.
 
-Each tool call costs API calls from the monthly quota of your plan. `get_mentions` and `analyze_text` are on the Professional plan only. On the other plans the server leaves the two tools out of the tool list. The plans are at [adanos.com/pricing](https://adanos.com/pricing).
+Each tool that reads market data costs API calls from the monthly quota of your plan. The watchlist tools cost nothing. `get_mentions` and `analyze_text` are on the Professional plan only. On the other plans the server leaves the two tools out of the tool list. The plans are at [adanos.com/pricing](https://adanos.com/pricing).
 
 ## Install
 
@@ -87,6 +88,11 @@ The transport is Streamable HTTP. Sign-in uses OAuth. The client finds the OAuth
 | `get_mentions` | The latest posts about one stock on one source. Professional plan only | 1 |
 | `analyze_text` | The sentiment of a finance text. Professional plan only | 1 |
 | `get_usage` | Your plan and the calls you have left | 0 when signed in, 1 with an API key |
+| `get_watchlist` | The stocks on your Adanos watchlist with last close, buzz and sentiment per source | 0 |
+| `add_to_watchlist` | Adds up to 10 stocks to your watchlist | 0 |
+| `remove_from_watchlist` | Removes up to 10 stocks from your watchlist | 0 |
+
+The three watchlist tools need a signed-in account. With an API key the server leaves them out of the tool list. The plan sets how many stocks the watchlist holds.
 
 ## Data and privacy
 

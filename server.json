@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.adanos/mcp",
   "title": "Adanos",
-  "description": "Buzz and sentiment of stocks and ETFs on Reddit, X, News and Polymarket. Read-only, OAuth.",
-  "version": "1.0.0",
+  "description": "Stock and ETF buzz and sentiment on Reddit, X, News and Polymarket, plus your watchlist.",
+  "version": "1.1.0",
   "websiteUrl": "https://adanos.com",
   "repository": {
     "url": "https://github.com/adanos-software/adanos-mcp",

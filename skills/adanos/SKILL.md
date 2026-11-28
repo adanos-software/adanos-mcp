@@ -1,13 +1,13 @@
 ---
 name: adanos
-description: Answer questions about how stocks and ETFs are discussed on Reddit, X, News and Polymarket with the Adanos MCP tools. Use when the user asks which stocks are trending or discussed, about the buzz or sentiment of a ticker, why a stock is discussed, to compare tickers or about the mood of the stock market. Picks the right tool and keeps the API-call cost low.
+description: Answer questions about how stocks and ETFs are discussed on Reddit, X, News and Polymarket with the Adanos MCP tools. Use when the user asks which stocks are trending or discussed, about the buzz or sentiment of a ticker, why a stock is discussed, to compare tickers, about the mood of the stock market or to read or change their Adanos watchlist. Picks the right tool and keeps the API-call cost low.
 ---
 
 # Adanos
 
-The Adanos MCP server answers how often stocks and ETFs are discussed on Reddit, X, News and Polymarket and how positive or negative that talk is. Every tool only reads data.
+The Adanos MCP server answers how often stocks and ETFs are discussed on Reddit, X, News and Polymarket and how positive or negative that talk is. It also reads and changes the Adanos watchlist of the signed-in account. Every other tool only reads data.
 
-Each tool call costs API calls from the user's monthly quota. Pick the tool that answers the question in the fewest calls.
+Each tool that reads market data costs API calls from the user's monthly quota. Pick the tool that answers the question in the fewest calls.
 
 ## Pick the tool
 
@@ -22,8 +22,17 @@ Each tool call costs API calls from the user's monthly quota. Pick the tool that
 | How positive or negative is this text? | `analyze_text` | 1 |
 | What were the latest posts about a ticker? | `get_mentions` | 1 |
 | Which plan, how many calls are left? | `get_usage` | 0 when signed in, 1 with an API key |
+| What is on my watchlist? | `get_watchlist` | 0 |
+| Add stocks to my watchlist | `add_to_watchlist` | 0 |
+| Remove stocks from my watchlist | `remove_from_watchlist` | 0 |
 
 `get_mentions` and `analyze_text` are on the Professional plan only. When an account on another plan is signed in, the two tools are not in the tool list. Answer with the other tools.
+
+## Watchlist
+
+- The watchlist tools need a signed-in Adanos account. With an API key they are not in the tool list.
+- `add_to_watchlist` and `remove_from_watchlist` change the user's watchlist. Call them only when the user asks to add or remove stocks. Each call takes up to 10 tickers.
+- The plan sets how many stocks the watchlist holds. When it is full, pass the answer on to the user as it is.
 
 ## Keep the cost low
 

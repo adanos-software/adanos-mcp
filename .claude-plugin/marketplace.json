@@ -10,7 +10,7 @@
     {
       "name": "adanos",
       "source": "./",
-      "description": "Buzz and sentiment of stocks and ETFs on Reddit, X, News and Polymarket.",
+      "description": "Buzz and sentiment of stocks and ETFs on Reddit, X, News and Polymarket, plus the Adanos watchlist of the signed-in account.",
       "category": "finance"
     }
   ]

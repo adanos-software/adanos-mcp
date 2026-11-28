@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "adanos",
-  "version": "0.1.1",
-  "description": "Buzz and sentiment of stocks and ETFs on Reddit, X, News and Polymarket.",
+  "version": "0.2.0",
+  "description": "Buzz and sentiment of stocks and ETFs on Reddit, X, News and Polymarket, plus the Adanos watchlist of the signed-in account.",
   "author": {
     "name": "Adanos Software GmbH",
     "email": "support@adanos.com",
@@ -11,16 +11,26 @@
   "homepage": "https://adanos.com",
   "repository": "https://github.com/adanos-software/adanos-mcp",
   "license": "MIT",
-  "keywords": ["adanos", "adanos sentiment", "adanos api"],
+  "keywords": [
+    "adanos",
+    "stock sentiment",
+    "stock market",
+    "reddit",
+    "polymarket",
+    "watchlist"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Adanos",
         "shortDescription": "Stock buzz and sentiment",
-        "longDescription": "Adanos tracks how often stocks and ETFs are discussed on Reddit, X, News and Polymarket and how positive or negative that talk is. Ask which stocks are discussed today, how one stock looks on each source, why it is discussed, how several stocks compare and how the whole market feels. Every tool reads data and changes nothing. Each call counts against the API quota of your Adanos plan. get_mentions and analyze_text are on the Professional plan only.",
+        "longDescription": "Adanos measures how often stocks and ETFs are discussed on Reddit, X, News and Polymarket and how positive or negative that discussion is. Ask which stocks are discussed today, how one stock looks on each source, why it is discussed, how several stocks compare or how the whole market feels. Answers give buzz scores, trends, mention counts and the share of bullish and bearish posts.\n\nWith your Adanos account you can also read your Adanos watchlist and add or remove stocks. Every other tool only reads data.\n\nTools that read market data count toward the monthly requests of your Adanos account. The watchlist tools count nothing. get_mentions and analyze_text need the Professional plan.\n\nAdanos shows public discussion data for information only. It gives no investment advice and cannot place trades.",
         "developerName": "Adanos Software GmbH",
         "category": "Finance",
-        "capabilities": ["Read"],
+        "capabilities": [
+          "Read stock buzz and sentiment",
+          "Read and change your watchlist"
+        ],
         "websiteURL": "https://adanos.com",
         "supportURL": "https://adanos.com/support",
         "privacyPolicyURL": "https://adanos.com/privacy",
@@ -32,6 +42,56 @@
         ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Most discussed stocks on Reddit today",
+              "prompt": "Which stocks are most discussed on Reddit today?",
+              "tools_triggered": "get_trending",
+              "expected_behavior": "Lists today's most discussed stocks on Reddit with buzz score, trend, mentions and the share of bullish and bearish mentions."
+            },
+            {
+              "description": "One stock across every source",
+              "prompt": "How is NVDA discussed on Reddit, X, News and Polymarket this week?",
+              "tools_triggered": "get_ticker",
+              "expected_behavior": "Gives NVDA buzz, trend and sentiment per source for the last 7 days, with short snippets and the top subreddits, authors or news sources."
+            },
+            {
+              "description": "Why a stock is discussed",
+              "prompt": "Why is Microsoft being discussed right now?",
+              "tools_triggered": "explain_ticker",
+              "expected_behavior": "Gives a short explanation per source (Reddit, X, News) of why MSFT is discussed, each with the time it was generated."
+            },
+            {
+              "description": "Compare several stocks on one source",
+              "prompt": "Compare the buzz of AAPL, MSFT and GOOGL on X this week.",
+              "tools_triggered": "compare_tickers",
+              "expected_behavior": "Compares the three stocks on X for the last 7 days with buzz score, trend, mentions and bullish and bearish shares."
+            },
+            {
+              "description": "Mood of the whole stock market",
+              "prompt": "How does the stock market feel today across Reddit, X, News and Polymarket?",
+              "tools_triggered": "get_market_sentiment",
+              "expected_behavior": "Summarizes today's market buzz and sentiment per source with the five stocks that drive the discussion on each source."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Trading is out of scope. Adanos only reads discussion data and cannot place orders. ChatGPT should not call Adanos and should say that it cannot trade.",
+              "prompt": "Buy 10 shares of NVDA for me."
+            },
+            {
+              "description": "Company financials are out of scope. Adanos has no revenue, profit or earnings data. ChatGPT should answer without Adanos or say that Adanos cannot help with this.",
+              "prompt": "Show me Tesla's revenue and profit for the last four quarters."
+            },
+            {
+              "description": "Account management is out of scope. No Adanos tool changes or deletes an account or an API key. ChatGPT should not call Adanos and should point to the account settings on adanos.com.",
+              "prompt": "Delete my Adanos account and my API key."
+            }
+          ]
+        }
       }
     }
   }
