@@ -20,7 +20,7 @@ Each tool that reads market data costs API calls from the user's monthly quota. 
 | How does the whole market feel? | `get_market_sentiment` | 1 per source, up to 4 |
 | Which ticker has this name? | `search` | 1 |
 | How positive or negative is this text? | `analyze_text` | 1 |
-| What were the latest posts about a ticker? | `get_mentions` | 1 |
+| When and where was a ticker mentioned lately? | `get_mentions` | 1 |
 | Which plan, how many calls are left? | `get_usage` | 0 when signed in, 1 with an API key |
 | What is on my watchlist? | `get_watchlist` | 0 |
 | Add stocks to my watchlist | `add_to_watchlist` | 0 |
@@ -60,6 +60,7 @@ Each tool that reads market data costs API calls from the user's monthly quota. 
 ## Read the answers
 
 - Answers are compact text and CSV. Quote the numbers as the tool gives them.
+- Answers carry no post text and no user names. Do not guess what people wrote. To say why a stock is discussed, call `explain_ticker`.
 - When a source has no data for the period, the answer says so for that source. Report it and do not guess a value.
 - When less than 10% of the month's calls are left, the answer ends with a line such as `Quota: 20 of 250 calls left, resets 2026-12-01.` Tell the user.
 - When a tool answers with a limit, such as a quota that is used up or a period longer than the plan allows, pass the sentence on to the user as it is.

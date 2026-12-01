@@ -80,12 +80,12 @@ The transport is Streamable HTTP. Sign-in uses OAuth. The client finds the OAuth
 | Tool | What it answers | API calls |
 | --- | --- | --- |
 | `get_trending` | The most discussed stocks, ETFs, sectors or countries on one source | 1 |
-| `get_ticker` | Buzz and sentiment of one stock per source, with short snippets | 1 per source |
+| `get_ticker` | Buzz and sentiment of one stock per source, with the top subreddits and news sources | 1 per source |
 | `explain_ticker` | Why a stock is discussed, per source | 1 per source |
 | `compare_tickers` | Up to 10 stocks side by side on one source | 1 |
 | `get_market_sentiment` | The mood of the whole stock market per source | 1 per source |
 | `search` | Find a stock or ETF by name or ticker | 1 |
-| `get_mentions` | The latest posts about one stock on one source. Professional plan only | 1 |
+| `get_mentions` | When, where and in what mood one stock was mentioned on one source, with news headlines. No post text, no user names. Professional plan only | 1 |
 | `analyze_text` | The sentiment of a finance text. Professional plan only | 1 |
 | `get_usage` | Your plan and the calls you have left | 0 when signed in, 1 with an API key |
 | `get_watchlist` | The stocks on your Adanos watchlist with last close, buzz and sentiment per source | 0 |
