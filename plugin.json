@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "Adanos",
         "shortDescription": "Stock buzz and sentiment",
-        "longDescription": "Adanos measures how often stocks and ETFs are discussed on Reddit, X, News and Polymarket and how positive or negative that discussion is. Ask which stocks are discussed today, how one stock looks on each source, why it is discussed, how several stocks compare or how the whole market feels. Answers give buzz scores, trends, mention counts and the share of bullish and bearish posts.\n\nWith your Adanos account you can also read your Adanos watchlist and add or remove stocks. Every other tool only reads data.\n\nTools that read market data count toward the monthly requests of your Adanos account. The watchlist tools count nothing. get_mentions and analyze_text need the Professional plan.\n\nAdanos shows public discussion data for information only. It gives no investment advice and cannot place trades.",
+        "longDescription": "Adanos measures how often stocks and ETFs are discussed on Reddit, X, News and Polymarket and how positive or negative that discussion is. Ask which stocks are discussed today, how one stock looks on each source, why it is discussed, how several stocks compare or how the whole market feels. Answers give buzz scores, trends, mention counts and the share of bullish and bearish posts.\n\nWith your Adanos account you can also read your Adanos watchlist and add or remove stocks. Every other tool only reads data.\n\nAdanos shows public discussion data for information only. It gives no investment advice and cannot place trades.",
         "developerName": "Adanos Software GmbH",
         "category": "Finance",
         "capabilities": [
