@@ -26,6 +26,10 @@ Each tool that reads market data costs API calls from the monthly quota of your 
 
 ## Install
 
+### ChatGPT
+
+Open [Adanos in the ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b096c49a96c8191a750ecace9069d36). Choose **Install plugin**, then **Connect**. Sign in on adanos.com. In a chat, type `@Adanos`.
+
 ### Claude Code
 
 ```bash
@@ -43,21 +47,27 @@ codex plugin add adanos@adanos
 codex mcp login adanos
 ```
 
-### Cursor
-
-```bash
-git clone https://github.com/adanos-software/adanos-mcp.git ~/.cursor/plugins/local/adanos
-```
-
-Run **Developer: Reload Window**. Open **Customize** to check that the `adanos` skill and MCP server are there.
+Codex shares the plugin directory with ChatGPT, so you can also install Adanos from there.
 
 ### Grok Build
+
+Cursor has been called Grok Build since November 30, 2026.
+
+In the terminal app `grok`:
 
 ```bash
 grok plugin install adanos-software/adanos-mcp --trust
 ```
 
 Start a new session. Open `/mcps`, select `adanos` and press `i` to sign in.
+
+In the editor:
+
+```bash
+git clone https://github.com/adanos-software/adanos-mcp.git ~/.cursor/plugins/local/adanos
+```
+
+Run **Developer: Reload Window**. Open **Customize** to check that the `adanos` skill and MCP server are there.
 
 ### Kiro
 
@@ -106,10 +116,10 @@ The plugin sends your agent's tool calls to `https://adanos.com/mcp`. Nothing el
 
 | File | Read by |
 | --- | --- |
-| `mcp.json` | Codex, Cursor (Agent Plugins format) |
-| `.mcp.json` | Claude Code, Grok Build. The same server as `mcp.json`, with the transport written as `http` |
-| `plugin.json` | Codex, Cursor (Agent Plugins format) |
-| `.claude-plugin/plugin.json` | Claude Code, Grok Build |
+| `mcp.json` | Codex, the Grok Build editor (Agent Plugins format) |
+| `.mcp.json` | Claude Code, `grok`. The same server as `mcp.json`, with the transport written as `http` |
+| `plugin.json` | Codex, the Grok Build editor (Agent Plugins format) |
+| `.claude-plugin/plugin.json` | Claude Code, `grok` |
 | `.claude-plugin/marketplace.json` | Claude Code |
 | `.agents/plugins/marketplace.json` | Codex |
 | `skills/adanos/SKILL.md` | All clients |
